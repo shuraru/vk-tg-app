@@ -53,7 +53,7 @@ async function loadDialogs() {
   (j.dialogs || []).forEach(d => {
     const b = document.createElement("button");
     b.className = "dialog";
-    b.innerHTML = "<span>" + esc(d.name) + "</span><small>" + esc(d.last) + "</small>";
+    b.textContent = d.name;
     b.onclick = () => openChat(d.peer, d.name);
     list.appendChild(b);
   });
@@ -107,6 +107,10 @@ async function send() {
   refresh();
 }
 
+$("oauth-btn").onclick = () => {
+  if (!me_oauth) { alert("Сервер не отдал ссылку авторизации"); return; }
+  window.open(me_oauth, "_blank");
+};
 $("file-input").addEventListener("change", async e => {
   const f = e.target.files[0];
   if (!f || !peer) return;
@@ -118,11 +122,6 @@ $("file-input").addEventListener("change", async e => {
   refresh();
 });
 
-$("oauth-btn").onclick = e => {
-  e.preventDefault();
-  if (!me_oauth) { alert("Сервер не отдал ссылку авторизации"); return; }
-  window.open(me_oauth, "_blank");
-};
 $("bind-btn").onclick = bind;
 $("send-btn").onclick = send;
 $("msg-input").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
