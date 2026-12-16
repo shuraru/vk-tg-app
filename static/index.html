@@ -1,47 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ВК ↔ Telegram</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<section id="auth" class="screen">
-  <div class="card">
-    <h1>ВК ↔ Telegram</h1>
-    <p class="sub">Привяжи аккаунт ВКонтакте, чтобы получать сообщения здесь и отвечать на них.</p>
-    <a id="oauth-btn" class="btn" href="#" target="_blank">Получить токен ВК</a>
-    <input id="token-input" type="text" placeholder="Вставь access_token сюда" autocomplete="off">
-    <div id="auth-error" class="err"></div>
-    <button id="bind-btn" class="btn">Привязать</button>
+<div id="auth" class="screen">
+  <h1>Уведомления от ВК</h1>
+  <p class="sub">Привяжи свою страницу ВКонтакте — сообщения будут приходить сюда, а отвечать можно прямо из приложения.</p>
+  <button id="oauth-btn" class="btn wide">Получить токен ВКонтакте</button>
+  <input id="token-input" placeholder="Вставь access_token сюда">
+  <button id="bind-btn" class="btn wide">Привязать</button>
+  <div id="auth-error" class="error"></div>
+</div>
+
+<div id="dialogs" class="screen hidden">
+  <div class="top">
+    <span class="top-title">Диалоги</span>
+    <button id="unlink-btn" class="mini">Отвязать</button>
   </div>
-</section>
-
-<section id="dialogs" class="screen hidden">
-  <header>
-    <h2>Диалоги</h2>
-    <button id="unlink-btn" class="mini">Отвязать ВК</button>
-  </header>
   <div id="dialog-list"></div>
-</section>
+</div>
 
-<section id="chat" class="screen hidden">
-  <header>
+<div id="chat" class="screen hidden">
+  <div class="top">
     <button id="back-btn" class="mini">←</button>
-    <h2 id="chat-title"></h2>
-  </header>
+    <span id="chat-title" class="top-title"></span>
+  </div>
   <div id="messages"></div>
-  <footer>
-    <label class="icon-btn" title="Фото">📷
-      <input id="file-input" type="file" accept="image/*" hidden>
-    </label>
-    <input id="msg-input" type="text" placeholder="Сообщение…">
-    <button id="send-btn" class="icon-btn">➤</button>
-  </footer>
-</section>
+  <div class="composer">
+    <input id="msg-input" placeholder="Сообщение…">
+    <button id="send-btn" class="btn">➤</button>
+    <label class="btn attach">📎<input id="file-input" type="file" accept="image/*" hidden></label>
+  </div>
+</div>
 
 <script src="/static/app.js"></script>
 </body>
