@@ -21,7 +21,8 @@ BOT_TOKEN = (os.environ.get("BOT_TOKEN") or "").strip()
 WEB_URL = (os.environ.get("WEB_URL") or "").strip().rstrip("/")
 PORT = int(os.environ.get("PORT") or 8080)
 
-VK_APP_ID = 2685278  # Kate Mobile: публичное приложение, своё создавать не нужно
+
+VK_APP_ID = 2274003  # Kate Mobile: публичное приложение, своё создавать не нужно
 VK_API = "https://api.vk.com/method/"
 VK_V = "5.131"
 VK_OAUTH_URL = (
