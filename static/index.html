@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ВК ↔ Telegram</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section id="auth" class="screen">
+  <div class="card">
+    <h1>ВК ↔ Telegram</h1>
+    <p class="sub">Привяжи аккаунт ВКонтакте, чтобы получать сообщения здесь и отвечать на них.</p>
+    <a id="oauth-btn" class="btn" href="#" target="_blank">Получить токен ВК</a>
+    <input id="token-input" type="text" placeholder="Вставь access_token сюда" autocomplete="off">
+    <div id="auth-error" class="err"></div>
+    <button id="bind-btn" class="btn">Привязать</button>
+  </div>
+</section>
+
+<section id="dialogs" class="screen hidden">
+  <header>
+    <h2>Диалоги</h2>
+    <button id="unlink-btn" class="mini">Отвязать ВК</button>
+  </header>
+  <div id="dialog-list"></div>
+</section>
+
+<section id="chat" class="screen hidden">
+  <header>
+    <button id="back-btn" class="mini">←</button>
+    <h2 id="chat-title"></h2>
+  </header>
+  <div id="messages"></div>
+  <footer>
+    <label class="icon-btn" title="Фото">📷
+      <input id="file-input" type="file" accept="image/*" hidden>
+    </label>
+    <input id="msg-input" type="text" placeholder="Сообщение…">
+    <button id="send-btn" class="icon-btn">➤</button>
+  </footer>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
